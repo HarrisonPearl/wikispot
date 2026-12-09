@@ -7,43 +7,12 @@
 </head>
 <body id="body">
   <h1 class="title-card">WIKISPOTS</h1>
-  <!-- <button class="button user-wikis-btn">My Wikis</button> -->
   <div class="card-list-container">
     <div class="card-list" id="card-list"></div>
     <div class="card-list" id="user-card-list"></div>
   </div>
-  
-    
-  <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
-  <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-app.js"></script>
 
-  <!-- If you enabled Analytics in your project, add the Firebase SDK for Analytics -->
-  <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-analytics.js"></script>
-
-  <!-- Add Firebase products that you want to use -->
-  <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-auth.js"></script>
-  <script src="https://wikispots-82167.web.app//__/firebase/8.6.3/firebase-firestore.js"></script>
-  <script src="https://wikispots-82167.web.app//__/firebase/8.6.3/firebase-database.js"></script>
-
-  <script>
-    // Run the sign-in step on the site's own domain (Firebase Hosting serves
-    // /__/auth/ on every hosting domain). With the default firebaseapp.com
-    // authDomain, redirect sign-in fails in browsers that partition
-    // third-party storage ("missing initial state").
-    var firebaseHostingDomains = ["wikispots.me", "wikispots-82167.web.app", "wikispots-82167.firebaseapp.com"];
-    firebase.initializeApp({
-      apiKey: "AIzaSyAc2CsILe1WAs7cWKTV-lKor9DYPyv2vTw",
-      appId: "1:210641532040:web:643acae5df86f27a0d1b3d",
-      authDomain: firebaseHostingDomains.indexOf(location.hostname) !== -1 ? location.hostname : "wikispots-82167.firebaseapp.com",
-      databaseURL: "https://wikispots-82167-default-rtdb.firebaseio.com",
-      measurementId: "G-7HCZGH0RQ5",
-      messagingSenderId: "210641532040",
-      projectId: "wikispots-82167",
-      storageBucket: "wikispots-82167.appspot.com"
-    });
-  </script>
-
-  <script src="wikispot.js"></script>
+  <script type="module" src="js/main.js"></script>
 
 </body>
 </html>
