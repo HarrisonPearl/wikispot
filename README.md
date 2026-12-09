@@ -1,7 +1,7 @@
 # Wikispots
 
 [wikispots.me](https://wikispots.me) shows the Wikipedia articles about places
-near you, with a compass pointing to each one. Sign in with Google to collect
+near you, with a compass pointing to each one. Sign in with a username and password, or with Google, to collect
 the ones you visit (within 0.2 miles); each is worth points based on how many
 people read its article in the last year.
 
@@ -13,9 +13,10 @@ It is a static site with no build step: everything is in `public/`.
   Google's CDN, `www.gstatic.com/firebasejs/<version>/`):
   - `main.js` — entry point: sign-in state and the user's saved spots.
   - `cards.js` — the card lists, compass, collecting/deleting, and tabs.
-  - `user-menu.js` — Log In button, sign-in window, greeting, Wikiscore, Log Out.
+  - `user-menu.js` — Log In button, sign-in window (username or Google),
+    greeting, Wikiscore, Log Out.
   - `firebase.js` — Firebase config and setup (and the emulators on localhost).
-  - `auth.js` — Google sign-in and sign-out.
+  - `auth.js` — username and Google sign-in, and sign-out.
   - `spots.js` — reading and writing saved spots in the Realtime Database.
   - `wikipedia.js` — nearby articles and each article's value.
   - `geo.js` — distance and compass bearing between coordinates.
@@ -33,6 +34,14 @@ To upgrade Firebase, change the version in the `gstatic.com` import URLs
   Firebase → Authentication → Settings → Authorized domains, and its
   `https://<domain>/__/auth/handler` must be an authorized redirect URI on the
   "Web client (auto created by Google Service)" OAuth client in Google Cloud.
+- **Username accounts** use Firebase's Email/Password sign-in (enabled under
+  Authentication → Sign-in method). Each username maps to an address that
+  never receives mail: `Harrison` → `harrison@users.wikispots.me` (see
+  `public/js/auth.js`), so usernames are not case-sensitive and the display
+  name keeps the spelling used at sign-up. There is **no password reset**:
+  the Firebase console can't set a password, so recovering an account needs
+  the Firebase Admin SDK (`updateUser(uid, { password })`), or the account
+  can be deleted from Authentication → Users.
 - **Firebase Realtime Database** stores each user's collected spots under
   `users/<uid>/wikispots`.
 - **Wikipedia APIs** (no key needed): `geosearch` finds nearby articles and the
