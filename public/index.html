@@ -7,23 +7,14 @@
 </head>
 <body id="body">
   <h1 class="title-card">WIKISPOTS</h1>
-  <!-- <button class="button user-wikis-btn">My Wikis</button> -->
   <div class="card-list-container">
     <div class="card-list" id="card-list"></div>
     <div class="card-list" id="user-card-list"></div>
   </div>
-  
-    
-  <!-- Firebase App (the core Firebase SDK) is always required and must be listed first -->
+
   <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-app.js"></script>
-
-  <!-- If you enabled Analytics in your project, add the Firebase SDK for Analytics -->
-  <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-analytics.js"></script>
-
-  <!-- Add Firebase products that you want to use -->
   <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-auth.js"></script>
-  <script src="https://wikispots-82167.web.app//__/firebase/8.6.3/firebase-firestore.js"></script>
-  <script src="https://wikispots-82167.web.app//__/firebase/8.6.3/firebase-database.js"></script>
+  <script src="https://wikispots-82167.web.app/__/firebase/8.6.3/firebase-database.js"></script>
 
   <script>
     // Run the sign-in step on the site's own domain (Firebase Hosting serves
@@ -41,6 +32,13 @@
       projectId: "wikispots-82167",
       storageBucket: "wikispots-82167.appspot.com"
     });
+
+    // Local development: use the Firebase emulators instead of the real
+    // project (see README).
+    if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
+      firebase.auth().useEmulator("http://127.0.0.1:9099");
+      firebase.database().useEmulator("127.0.0.1", 9000);
+    }
   </script>
 
   <script src="wikispot.js"></script>
