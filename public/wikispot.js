@@ -54,6 +54,10 @@ firebase.auth().onAuthStateChanged(function(user) {
     if (loginBtn){
       loginBtn.remove();
     }
+    let authWin = document.getElementById("auth-win");
+    if (authWin){
+      authWin.remove();
+    }
 
     let userMenu = document.createElement('div');
     userMenu.setAttribute("class", "user-menu");
@@ -342,9 +346,21 @@ function logoutUser(){
   
 }
 
+// Sign in with a popup. The redirect flow breaks on modern browsers when the
+// site (wikispots.me) is on a different domain from the Firebase authDomain
+// (*.firebaseapp.com), because browsers now block the third-party storage it
+// relies on. Only fall back to redirect if the popup can't be opened.
 function signInWithRedirect(){
   provider = new firebase.auth.GoogleAuthProvider();
-  firebase.auth().signInWithRedirect(provider);
+  firebase.auth().signInWithPopup(provider).catch((error) => {
+    if (error.code === 'auth/popup-blocked' ||
+        error.code === 'auth/operation-not-supported-in-this-environment') {
+      firebase.auth().signInWithRedirect(provider);
+    } else if (error.code !== 'auth/popup-closed-by-user' &&
+               error.code !== 'auth/cancelled-popup-request') {
+      console.log("sign in failed", error.code, error.message);
+    }
+  });
 }
 
 function closeAuthWindow(){
