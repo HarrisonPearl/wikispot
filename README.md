@@ -7,16 +7,29 @@ people read its article in the last year.
 
 It is a static site with no build step: everything is in `public/`.
 
-- `public/index.html` — the page; loads the Firebase SDK and sets up Firebase.
-- `public/wikispot.js` — the app.
+- `public/index.html` — the page; loads `js/main.js`.
 - `public/styles.css` — the styles.
+- `public/js/` — the app, as ES modules (the Firebase SDK is imported from
+  Google's CDN, `www.gstatic.com/firebasejs/<version>/`):
+  - `main.js` — entry point: sign-in state and the user's saved spots.
+  - `cards.js` — the card lists, compass, collecting/deleting, and tabs.
+  - `user-menu.js` — Log In button, sign-in window, greeting, Wikiscore, Log Out.
+  - `firebase.js` — Firebase config and setup (and the emulators on localhost).
+  - `auth.js` — Google sign-in and sign-out.
+  - `spots.js` — reading and writing saved spots in the Realtime Database.
+  - `wikipedia.js` — nearby articles and each article's value.
+  - `geo.js` — distance and compass bearing between coordinates.
+  - `state.js` — state shared between the modules.
+
+To upgrade Firebase, change the version in the `gstatic.com` import URLs
+(all in `firebase.js`, `auth.js` and `spots.js`).
 
 ## Services
 
 - **Firebase Hosting** serves the site (project `wikispots-82167`).
 - **Firebase Authentication** handles Google sign-in. Sign-in runs on the
   site's own domain (`authDomain` is set to the current hostname in
-  `index.html`), so every domain the site is served from must be listed in
+  `public/js/firebase.js`), so every domain the site is served from must be listed in
   Firebase → Authentication → Settings → Authorized domains, and its
   `https://<domain>/__/auth/handler` must be an authorized redirect URI on the
   "Web client (auto created by Google Service)" OAuth client in Google Cloud.
