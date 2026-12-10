@@ -1,7 +1,8 @@
 // Google sign-in and sign-out.
 import {
-  GoogleAuthProvider, getRedirectResult, onAuthStateChanged,
-  signInWithPopup, signInWithRedirect, signOut,
+  GoogleAuthProvider, createUserWithEmailAndPassword, getRedirectResult,
+  onAuthStateChanged, signInWithEmailAndPassword, signInWithPopup,
+  signInWithRedirect, signOut, updateProfile,
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { auth } from "./firebase.js";
 
@@ -31,6 +32,56 @@ export function signInWithGoogle() {
       console.error("sign in failed", error.code, error.message);
     }
   });
+}
+
+// Username accounts. Firebase password sign-in needs an email address, so
+// each username maps to an address on a domain we own that never receives
+// mail: "Harrison" -> "harrison@users.wikispots.me". There is no password
+// reset, as there is no real email to send a reset link to.
+const USERNAME_EMAIL_DOMAIN = "users.wikispots.me";
+export const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
+
+function usernameToEmail(username) {
+  return `${username.toLowerCase()}@${USERNAME_EMAIL_DOMAIN}`;
+}
+
+// The username for a username account, or null for other accounts.
+export function usernameOf(user) {
+  const suffix = "@" + USERNAME_EMAIL_DOMAIN;
+  return user.email && user.email.endsWith(suffix) ? user.email.slice(0, -suffix.length) : null;
+}
+
+export function logInWithUsername(username, password) {
+  return signInWithEmailAndPassword(auth, usernameToEmail(username), password);
+}
+
+// Creates the account and stores the username, as typed, as its display name.
+export async function signUpWithUsername(username, password) {
+  const { user } = await createUserWithEmailAndPassword(auth, usernameToEmail(username), password);
+  await updateProfile(user, { displayName: username });
+  return user;
+}
+
+// A message for the user for a failed username log in or sign up.
+export function usernameErrorMessage(error) {
+  switch (error.code) {
+    case "auth/email-already-in-use":
+      return "That username is taken.";
+    case "auth/invalid-credential":
+    case "auth/invalid-login-credentials":
+    case "auth/wrong-password":
+    case "auth/user-not-found":
+      return "Wrong username or password.";
+    case "auth/weak-password":
+      return "Password must be at least 6 characters.";
+    case "auth/too-many-requests":
+      return "Too many tries. Wait a bit and try again.";
+    case "auth/network-request-failed":
+      return "Can't connect. Check your connection and try again.";
+    default:
+      console.error("username sign in failed", error.code, error.message);
+      return "Something went wrong. Please try again.";
+  }
 }
 
 export function signOutUser() {

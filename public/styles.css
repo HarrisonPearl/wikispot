@@ -592,3 +592,83 @@ a:visited {
   transition: 2s;
   font-family: "Hoefler Text", "Baskerville Old Face", Garamond, "Times New Roman", serif;
 }
+/* Sign-in window: username form, then Google */
+.auth-panel {
+  z-index: 4;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  padding: 40px 30px;
+  box-sizing: border-box;
+  background-color: #FBFBFB;
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  font-family: Frutiger, "Frutiger Linotype", Univers, Calibri, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "DejaVu Sans Condensed", "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.auth-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  font-size: 40px;
+  font-family: inherit;
+  color: #2C2C2C;
+  background-color: #E8EBF3;
+  border: 3px solid transparent;
+  border-radius: 14px;
+  outline: none;
+}
+
+.auth-input:focus {
+  border-color: #4678ff;
+}
+
+.auth-error {
+  min-height: 40px;
+  margin-bottom: 16px;
+  font-size: 30px;
+  color: #e02424;
+  text-align: center;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 24px;
+}
+
+.auth-btn {
+  flex: 1;
+  min-height: 100px;
+  font-size: 40px;
+  border-radius: 20px;
+}
+
+.auth-btn:disabled {
+  opacity: 50%;
+}
+
+.auth-login-btn {
+  background-color: rgba(255, 94, 0, 0.7);
+}
+
+.auth-signup-btn {
+  background-color: #4678ff;
+}
+
+.auth-or {
+  margin: 30px 0;
+  font-size: 30px;
+  color: #8a8a8a;
+  text-align: center;
+}
+
+.auth-panel .google-auth {
+  position: static;
+  transform: none;
+  margin: 0 auto;
+  cursor: pointer;
+}
