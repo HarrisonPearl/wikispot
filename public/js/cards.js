@@ -78,7 +78,7 @@ async function generateCards(position) {
     const coffeeBtn = document.createElement("a");
     coffeeBtn.setAttribute("class", "coffee-btn hidden");
     coffeeBtn.innerHTML = "<pre>Enjoying Wikispots?\nWant to Buy Me a Coffee?\nCool! Thanks!</pre>";
-    coffeeBtn.href = "https://buymeacoffee.com/harrisonpearl";
+    coffeeBtn.href = "https://buymeacoffee.com/hp_dev";
     document.getElementById("user-card-list").appendChild(coffeeBtn);
     window.setTimeout(() => coffeeBtn.classList.remove("hidden"), 1000);
   }
